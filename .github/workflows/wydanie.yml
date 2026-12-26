@@ -27,6 +27,10 @@ jobs:
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Zły tag: $TAG"; exit 1; }
           w="${TAG#v}"
           grep -qx "version = \"$w\"" Cargo.toml || { echo "W Cargo.toml jest inna wersja niż $w"; exit 1; }
+          # README ma bezpośrednie linki do pliku exe tej wersji.
+          for f in README.md README.en.md; do
+            grep -q "releases/download/$TAG/PrintersBackup.exe" "$f" || { echo "W $f jest link do innej wersji niż $w"; exit 1; }
+          done
           echo "WERSJA=$w" >> "$GITHUB_ENV"
       - run: rustup update stable --no-self-update
       - run: cargo test --locked
@@ -38,7 +42,8 @@ jobs:
           awk -v w="$WERSJA" '/^## /{ok=($2==w);next} ok' CHANGELOG.md > opis.md
           grep -q . opis.md || { echo "Brak opisu wersji $WERSJA w CHANGELOG.md"; exit 1; }
           {
-            printf '\nPobierz **PrintersBackup.exe** i uruchom, bez instalacji. / Download **PrintersBackup.exe** and run it, no installation needed.\n\n'
+            printf '\n**[Pobierz / Download PrintersBackup.exe](%s)**\n\n' "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/PrintersBackup.exe"
+            printf 'Uruchom bez instalacji. / Run it, no installation needed.\n\n'
             printf 'SHA-256: `%s`\n' "$(cut -d' ' -f1 PrintersBackup.exe.sha256)"
           } >> opis.md
       - name: Wydanie

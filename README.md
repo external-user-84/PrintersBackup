@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/external-user-84/PrintersBackup/releases"><b>Pobierz program</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/external-user-84/PrintersBackup/releases/download/v0.2.0/PrintersBackup.exe"><b>Pobierz program</b></a> &nbsp;|&nbsp;
   <a href="#przenoszenie-krok-po-kroku"><b>Jak używać</b></a> &nbsp;|&nbsp;
   <a href="#ograniczenia"><b>Ograniczenia</b></a> &nbsp;|&nbsp;
   <a href="README.en.md"><b>In English</b></a>
@@ -63,7 +63,8 @@ Program powstał z potrzeby chwili: drukarki trzeba było przenieść, a przepis
 
 ## Przenoszenie krok po kroku
 
-1. Pobierz `PrintersBackup.exe` z **[Releases](https://github.com/external-user-84/PrintersBackup/releases)**.
+1. Pobierz **[PrintersBackup.exe](https://github.com/external-user-84/PrintersBackup/releases/download/v0.2.0/PrintersBackup.exe)**. Wszystkie wersje są w [Releases](https://github.com/external-user-84/PrintersBackup/releases), pliki pod
+   rozwijaną listą **Assets**.
 2. Na starym komputerze uruchom program jako administrator, zaznacz drukarki i wybierz **Utwórz kopię**. Jeśli drukuje
    usługa, zrób to, gdy ona działa.
 3. Skopiuj program i plik `.pbak` na nowy komputer. Uruchom program jako administrator i w zakładce **Przywracanie**

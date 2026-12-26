@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/external-user-84/PrintersBackup/releases"><b>Download</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/external-user-84/PrintersBackup/releases/download/v0.2.0/PrintersBackup.exe"><b>Download</b></a> &nbsp;|&nbsp;
   <a href="#moving-printers-step-by-step"><b>How to use it</b></a> &nbsp;|&nbsp;
   <a href="#limitations"><b>Limitations</b></a> &nbsp;|&nbsp;
   <a href="README.md"><b>Po polsku</b></a>
@@ -63,7 +63,8 @@ The program was born out of necessity: printers had to be moved, and re-entering
 
 ## Moving printers step by step
 
-1. Download `PrintersBackup.exe` from **[Releases](https://github.com/external-user-84/PrintersBackup/releases)**.
+1. Download **[PrintersBackup.exe](https://github.com/external-user-84/PrintersBackup/releases/download/v0.2.0/PrintersBackup.exe)**. All versions are in [Releases](https://github.com/external-user-84/PrintersBackup/releases), with the files
+   under the collapsible **Assets** list.
 2. On the old computer, run it as administrator, select the printers and choose **Create backup**. If a service does the
    printing, do this while it is running.
 3. Copy the program and the `.pbak` file to the new computer. Run the program as administrator and open the file on the
