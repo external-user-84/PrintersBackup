@@ -7,34 +7,32 @@ use std::io::Write;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-/// Okno pokazuje nowy, pusty serwer (zakładka przywracania) zamiast starego.
-static NEW_SERVER: AtomicBool = AtomicBool::new(false);
+/// Okno pokazuje nowy komputer bez drukarek (zakładka przywracania) zamiast starego.
+static NEW_PC: AtomicBool = AtomicBool::new(false);
 
-const PRINTERS: [(&str, &str, &str, &str); 14] = [
-    ("GK420d-Packing-1", "ZDesigner GK420d", "10.0.20.31", "10.0.20.31"),
-    ("GK420d-Packing-2", "ZDesigner GK420d", "10.0.20.32", "10.0.20.32"),
-    ("GK420d-Packing-3", "ZDesigner GK420d", "10.0.20.33", "10.0.20.33"),
-    ("HP-M404-Office", "HP Universal Printing PCL 6", "10.0.10.15", "10.0.10.15"),
+const PRINTERS: [(&str, &str, &str, &str); 12] = [
+    ("Brother-HL-L2350-Home", "Brother HL-L2350DW series", "192.0.2.21", "192.0.2.21"),
+    ("Canon-Office", "Canon Generic Plus UFR II", "192.0.2.22", "192.0.2.22"),
+    ("Epson-L6270-Photos", "EPSON L6270 Series", "192.0.2.23", "192.0.2.23"),
+    ("HP-M404-Office", "HP Universal Printing PCL 6", "192.0.2.31", "192.0.2.31"),
     ("HP-M404-Reception", "HP Universal Printing PCL 6", "WSD-5f0c2a61-7b1e-4f0a-9d3c-1c2b3a4d5e6f.0032", ""),
-    ("HP-P3015-Accounting", "HP Universal Printing PCL 6", "10.0.10.16", "10.0.10.16"),
+    ("HP-P3015-Accounting", "HP Universal Printing PCL 6", "192.0.2.32", "192.0.2.32"),
+    ("Konica-C364-Corridor", "KONICA MINOLTA C364SeriesPCL", "192.0.2.40", "192.0.2.40"),
+    ("Kyocera-Warehouse", "Kyocera ECOSYS P3145dn KX", "192.0.2.41", "192.0.2.41"),
     ("Microsoft Print to PDF", "Microsoft Print To PDF", "PORTPROMPT:", ""),
-    ("ZQ620-Mobile-1", "ZDesigner ZQ620 Plus (ZPL)", "LAN_ZQ620_1", "10.0.20.51"),
-    ("ZQ620-Mobile-2", "ZDesigner ZQ620 Plus (ZPL)", "10.0.20.52", "10.0.20.52"),
-    ("ZQ620-Mobile-3", "ZDesigner ZQ620 Plus (ZPL)", "10.0.20.53", "10.0.20.53"),
-    ("ZQ620-Mobile-4", "ZDesigner ZQ620 Plus (ZPL)", "10.0.20.54", "10.0.20.54"),
-    ("ZT230-Returns", "Zebra ZT230 (203 dpi)", "10.0.20.12", "10.0.20.12"),
-    ("ZT410-Dock-1", "ZDesigner ZT410-203dpi ZPL", "10.0.20.21", "10.0.20.21"),
-    ("ZT410-Dock-2", "ZDesigner ZT410-203dpi ZPL", "10.0.20.22", "10.0.20.22"),
+    ("Zebra-GK420d-Packing", "ZDesigner GK420d", "192.0.2.51", "192.0.2.51"),
+    ("Zebra-ZQ620-Mobile", "ZDesigner ZQ620 Plus (ZPL)", "LAN_ZQ620", "192.0.2.52"),
+    ("Zebra-ZT410-Labels", "ZDesigner ZT410-203dpi ZPL", "192.0.2.53", "192.0.2.53"),
 ];
 
 pub fn system_info() -> SystemInfo {
-    let new = NEW_SERVER.load(Ordering::Relaxed);
+    let new = NEW_PC.load(Ordering::Relaxed);
     SystemInfo {
-        computer: if new { "PRINT-02" } else { "PRINT-01" }.into(),
-        os_name: if new { "Windows Server 2025 Standard" } else { "Windows Server 2016 Standard" }.into(),
+        computer: if new { "NEW-PC" } else { "OLD-PC" }.into(),
+        os_name: if new { "Windows 11 Pro" } else { "Windows 10 Pro" }.into(),
         major: 10,
-        build: if new { 26100 } else { 14393 },
-        product_type: 3,
+        build: if new { 26100 } else { 19045 },
+        product_type: 1,
         environment: "Windows x64".into(),
         ..Default::default()
     }
@@ -42,7 +40,7 @@ pub fn system_info() -> SystemInfo {
 
 fn printers() -> Vec<Printer> {
     let one = |&(name, driver, port, _): &(&str, &str, &str, &str)| {
-        let shared = name.starts_with("ZT410") || name.starts_with("HP-");
+        let shared = name.starts_with("HP-M404");
         Printer {
             name: name.into(),
             kind: if driver.starts_with("Microsoft") { Kind::System } else { Kind::Normal },
@@ -71,7 +69,7 @@ fn ports() -> Vec<Port> {
 }
 
 pub fn scan() -> (Vec<Printer>, Vec<Port>) {
-    if NEW_SERVER.load(Ordering::Relaxed) { Default::default() } else { (printers(), ports()) }
+    if NEW_PC.load(Ordering::Relaxed) { Default::default() } else { (printers(), ports()) }
 }
 
 pub fn target() -> Target {
@@ -83,8 +81,8 @@ pub fn size_of_package(driver: &str) -> Size {
     Size { packed: mb << 20, raw: (mb * 4) << 20 }
 }
 
-/// Zapisuje przykładową kopię i przełącza okno na nowy serwer.
-pub fn open_on_new_server(file: &Path) -> Result<()> {
+/// Zapisuje przykładową kopię i przełącza okno na nowy komputer.
+pub fn open_on_new_pc(file: &Path) -> Result<()> {
     let mut names: Vec<&str> = PRINTERS.iter().map(|p| p.1).collect();
     names.dedup();
     let m = Manifest {
@@ -103,6 +101,6 @@ pub fn open_on_new_server(file: &Path) -> Result<()> {
     z.start_file("manifest.json", zip::write::SimpleFileOptions::default()).map_err(|e| bad(&e))?;
     z.write_all(&serde_json::to_vec(&m).map_err(|e| bad(&e))?).map_err(|e| bad(&e))?;
     z.finish().map_err(|e| bad(&e))?;
-    NEW_SERVER.store(true, Ordering::Relaxed);
+    NEW_PC.store(true, Ordering::Relaxed);
     Ok(())
 }

@@ -2,7 +2,7 @@
   <a href="https://github.com/external-user-84/PrintersBackup/releases">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/img/baner-ciemny-pl.webp">
-      <img src=".github/img/baner-jasny-pl.webp" alt="PrintersBackup - wszystkie drukarki na nowym serwerze, z jednego pliku" width="100%">
+      <img src=".github/img/baner-jasny-pl.webp" alt="PrintersBackup - wszystkie drukarki na nowym komputerze, z jednego pliku" width="100%">
     </picture>
   </a>
 </p>
@@ -18,23 +18,21 @@
 
 <p align="center">
   <a href="https://github.com/external-user-84/PrintersBackup/releases"><b>Pobierz program</b></a> &nbsp;|&nbsp;
-  <a href="#przeniesienie-serwera-krok-po-kroku"><b>Jak używać</b></a> &nbsp;|&nbsp;
+  <a href="#przenoszenie-krok-po-kroku"><b>Jak używać</b></a> &nbsp;|&nbsp;
   <a href="#ograniczenia"><b>Ograniczenia</b></a> &nbsp;|&nbsp;
   <a href="README.en.md"><b>In English</b></a>
 </p>
 
 # PrintersBackup
 
-**PrintersBackup** zapisuje drukarki z komputera albo serwera Windows do jednego pliku i odtwarza je na innym: z tymi
-samymi nazwami, sterownikami, portami, ustawieniami i uprawnieniami. To jeden plik `.exe`, bez instalacji.
+**PrintersBackup** zapisuje drukarki z komputera z Windows do jednego pliku i odtwarza je na innym: z tymi samymi nazwami,
+sterownikami, portami, ustawieniami i uprawnieniami. To jeden plik `.exe`, bez instalacji. Działa na Windows 10 i 11, a także
+na systemach serwerowych od Windows Server 2016.
 
-Powstał po to, żeby nie przepisywać ręcznie kilkudziesięciu drukarek etykiet przy wymianie starego Windows Server
-na nowy.
+Program powstał z potrzeby chwili: drukarki trzeba było przenieść, a przepisywanie wszystkiego ręcznie nie wchodziło w grę.
 
-> [!WARNING]
-> **Wersja 0.2.0 jest testowa.** Przywracanie przeszło próbę w Piaskownicy Windows 11 na kopii 44 drukarek
-> z Windows Server 2016 (Zebra, HP, Phoenix Contact), ale nie było jeszcze sprawdzone na Windows Server 2025 ani prawdziwym
-> wydrukiem. Zacznij od maszyny wirtualnej.
+> [!NOTE]
+> To wersja testowa. Zanim użyjesz jej na ważnym komputerze, wypróbuj przywracanie na maszynie wirtualnej.
 
 ## Jak to wygląda
 
@@ -49,7 +47,7 @@ na nowy.
 - **Drukarki:** nazwa, udział, lokalizacja, komentarz, priorytet, godziny dostępności, opcje kolejki.
 - **Ustawienia wydruku** razem z prywatnymi danymi sterownika i jego konfiguracją.
 - **Porty TCP/IP:** adres, RAW lub LPR, numer portu, kolejka, SNMP.
-- **Pakiety sterowników** z magazynu Windows, także 32-bitowe, jeśli serwer je udostępnia.
+- **Pakiety sterowników** z magazynu Windows, także 32-bitowe, jeśli są zainstalowane.
 - **Uprawnienia** do drukarek i własne rozmiary papieru.
 - **Ustawienia kont** zalogowanych w chwili tworzenia kopii, także kont usług.
 
@@ -63,12 +61,12 @@ na nowy.
 - raport diagnostyczny do pliku tekstowego, który niczego w systemie nie zmienia,
 - interfejs po polsku i angielsku.
 
-## Przeniesienie serwera krok po kroku
+## Przenoszenie krok po kroku
 
 1. Pobierz `PrintersBackup.exe` z **[Releases](https://github.com/external-user-84/PrintersBackup/releases)**.
-2. Na starym serwerze uruchom program jako administrator, najlepiej gdy działa usługa, która drukuje. Zaznacz drukarki
-   i wybierz **Utwórz kopię**.
-3. Skopiuj program i plik `.pbak` na nowy serwer. Uruchom program jako administrator i w zakładce **Przywracanie**
+2. Na starym komputerze uruchom program jako administrator, zaznacz drukarki i wybierz **Utwórz kopię**. Jeśli drukuje
+   usługa, zrób to, gdy ona działa.
+3. Skopiuj program i plik `.pbak` na nowy komputer. Uruchom program jako administrator i w zakładce **Przywracanie**
    wybierz plik.
 4. Przejrzyj kolumnę **Co się stanie**. Dla podświetlonych drukarek możesz wpisać inny adres IP lub port albo wybrać inny
    sterownik.

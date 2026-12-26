@@ -2,7 +2,7 @@
   <a href="https://github.com/external-user-84/PrintersBackup/releases">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/img/baner-ciemny-en.webp">
-      <img src=".github/img/baner-jasny-en.webp" alt="PrintersBackup - every printer on the new server, from a single file" width="100%">
+      <img src=".github/img/baner-jasny-en.webp" alt="PrintersBackup - every printer on the new computer, from a single file" width="100%">
     </picture>
   </a>
 </p>
@@ -18,22 +18,21 @@
 
 <p align="center">
   <a href="https://github.com/external-user-84/PrintersBackup/releases"><b>Download</b></a> &nbsp;|&nbsp;
-  <a href="#moving-a-server-step-by-step"><b>How to use it</b></a> &nbsp;|&nbsp;
+  <a href="#moving-printers-step-by-step"><b>How to use it</b></a> &nbsp;|&nbsp;
   <a href="#limitations"><b>Limitations</b></a> &nbsp;|&nbsp;
   <a href="README.md"><b>Po polsku</b></a>
 </p>
 
 # PrintersBackup
 
-**PrintersBackup** saves the printers of a Windows computer or server to a single file and recreates them on another one,
-with the same names, drivers, ports, settings and permissions. It is one `.exe` file and needs no installation.
+**PrintersBackup** saves the printers of a Windows computer to a single file and recreates them on another one, with the same
+names, drivers, ports, settings and permissions. It is one `.exe` file and needs no installation. It runs on Windows 10 and
+11, and on server systems from Windows Server 2016.
 
-It was written to avoid re-entering dozens of label printers by hand when an old Windows Server is replaced with a new one.
+The program was born out of necessity: printers had to be moved, and re-entering everything by hand was not an option.
 
-> [!WARNING]
-> **Version 0.2.0 is a test release.** Restore was tried in Windows 11 Sandbox with a backup of 44 printers from Windows
-> Server 2016 (Zebra, HP, Phoenix Contact). It has not been tested on Windows Server 2025 or with real printouts yet. Start with a
-> virtual machine.
+> [!NOTE]
+> This is a test release. Before using it on an important computer, try restoring on a virtual machine.
 
 ## What it looks like
 
@@ -48,7 +47,7 @@ It was written to avoid re-entering dozens of label printers by hand when an old
 - **Printers:** name, share, location, comment, priority, available hours, queue options.
 - **Print settings,** including the driver's private data and configuration.
 - **TCP/IP ports:** address, RAW or LPR, port number, queue, SNMP.
-- **Driver packages** from the Windows driver store, including 32-bit ones if the server provides them.
+- **Driver packages** from the Windows driver store, including 32-bit ones if they are installed.
 - **Permissions** and custom paper sizes.
 - **Settings of accounts** that are signed in when the backup is made, including service accounts.
 
@@ -62,12 +61,12 @@ It was written to avoid re-entering dozens of label printers by hand when an old
 - a diagnostic report in a text file that changes nothing on the system,
 - interface in English and Polish.
 
-## Moving a server step by step
+## Moving printers step by step
 
 1. Download `PrintersBackup.exe` from **[Releases](https://github.com/external-user-84/PrintersBackup/releases)**.
-2. On the old server, run it as administrator, preferably while the service that prints is running. Select the printers and
-   choose **Create backup**.
-3. Copy the program and the `.pbak` file to the new server. Run the program as administrator and open the file on the
+2. On the old computer, run it as administrator, select the printers and choose **Create backup**. If a service does the
+   printing, do this while it is running.
+3. Copy the program and the `.pbak` file to the new computer. Run the program as administrator and open the file on the
    **Restore** tab.
 4. Check the **What will happen** column. For highlighted printers you can enter another IP address or port, or pick another
    driver.

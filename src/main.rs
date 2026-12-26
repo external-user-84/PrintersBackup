@@ -14,7 +14,7 @@ fn main() {
     }
     #[cfg(feature = "demo")]
     if let Some(f) = &file {
-        printers_backup::demo::open_on_new_server(std::path::Path::new(f)).unwrap();
+        printers_backup::demo::open_on_new_pc(std::path::Path::new(f)).unwrap();
     }
     printers_backup::gui::run(file);
 }

@@ -32,14 +32,14 @@ body:
     id: system
     attributes:
       label: Windows (stary i nowy komputer / old and new computer)
-      placeholder: Windows Server 2016 → Windows Server 2025
+      placeholder: Windows 10 → Windows 11
     validations:
       required: true
   - type: input
     id: drukarka
     attributes:
       label: Drukarka i sterownik / Printer and driver
-      placeholder: Zebra ZT410, ZDesigner 5.1.17
+      placeholder: HP LaserJet Pro M404, HP Universal Printing PCL 6
   - type: textarea
     id: dziennik
     attributes:
