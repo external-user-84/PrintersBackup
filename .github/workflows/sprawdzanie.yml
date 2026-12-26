@@ -1,0 +1,27 @@
+name: Sprawdzanie kodu
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Testy i budowanie
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: rustup update stable --no-self-update
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - run: cargo check --locked --features demo

@@ -1,0 +1,47 @@
+name: Błąd / Bug
+description: Coś działa źle albo nie działa wcale / Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Zgłoszenie jest publiczne. Nie dołączaj pliku `.pbak`, a z dziennika i raportu usuń nazwy, adresy i konta.
+
+        This issue is public. Do not attach a `.pbak` file, and remove names, addresses and accounts from logs and reports.
+  - type: textarea
+    id: opis
+    attributes:
+      label: Co się dzieje? / What happens?
+      description: Co widzisz i czego się spodziewasz. / What you see and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: kroki
+    attributes:
+      label: Jak to powtórzyć? / Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: wersja
+    attributes:
+      label: Wersja programu / Program version
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows (stary i nowy komputer / old and new computer)
+      placeholder: Windows Server 2016 → Windows Server 2025
+    validations:
+      required: true
+  - type: input
+    id: drukarka
+    attributes:
+      label: Drukarka i sterownik / Printer and driver
+      placeholder: Zebra ZT410, ZDesigner 5.1.17
+  - type: textarea
+    id: dziennik
+    attributes:
+      label: Dziennik / Log
+      render: text

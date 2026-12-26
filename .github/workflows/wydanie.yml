@@ -1,0 +1,48 @@
+name: Wydanie
+
+# Tag vX.Y.Z buduje program i tworzy wydanie z plikiem exe oraz jego sumą SHA-256.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  wydanie:
+    name: Wydanie z plikiem exe
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Numer wersji
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Zły tag: $TAG"; exit 1; }
+          w="${TAG#v}"
+          grep -qx "version = \"$w\"" Cargo.toml || { echo "W Cargo.toml jest inna wersja niż $w"; exit 1; }
+          echo "WERSJA=$w" >> "$GITHUB_ENV"
+      - run: rustup update stable --no-self-update
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - name: Suma SHA-256 i opis
+        run: |
+          cp target/release/PrintersBackup.exe .
+          sha256sum -t PrintersBackup.exe | tee PrintersBackup.exe.sha256
+          awk -v w="$WERSJA" '/^## /{ok=($2==w);next} ok' CHANGELOG.md > opis.md
+          grep -q . opis.md || { echo "Brak opisu wersji $WERSJA w CHANGELOG.md"; exit 1; }
+          {
+            printf '\nPobierz **PrintersBackup.exe** i uruchom, bez instalacji. / Download **PrintersBackup.exe** and run it, no installation needed.\n\n'
+            printf 'SHA-256: `%s`\n' "$(cut -d' ' -f1 PrintersBackup.exe.sha256)"
+          } >> opis.md
+      - name: Wydanie
+        run: |
+          # Wersje 0.x są testowe.
+          wstepna=(); [[ "$WERSJA" == 0.* ]] && wstepna=(--prerelease)
+          gh release create "$TAG" PrintersBackup.exe PrintersBackup.exe.sha256 --verify-tag "${wstepna[@]}" --title "PrintersBackup $WERSJA" --notes-file opis.md

@@ -1,0 +1,15 @@
+name: Pomysł / Idea
+description: Nowa funkcja albo ulepszenie / New feature or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: sytuacja
+    attributes:
+      label: Czego brakuje? / What is missing?
+      description: Opisz sytuację, w której to by pomogło. / Describe the situation where it would help.
+    validations:
+      required: true
+  - type: textarea
+    id: rozwiazanie
+    attributes:
+      label: Jak to mogłoby działać? / How could it work?
